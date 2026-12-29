@@ -1,5 +1,6 @@
 <script lang="ts" setup>
 import { useVbenModal } from '@vben/common-ui';
+import { useUserStore } from '@vben/stores';
 
 import { message } from 'ant-design-vue';
 import dayjs from 'dayjs';
@@ -10,6 +11,7 @@ import { paymentCreateApi } from './api';
 import { PaymentFormStoreSchema } from './schema';
 
 const emit = defineEmits(['reload']);
+const userStore = useUserStore();
 
 const [StoreForm, StoreFormApi] = useVbenForm({
   schema: PaymentFormStoreSchema,
@@ -32,7 +34,8 @@ const [Modal, ModalApi] = useVbenModal({
       amount: undefined,
       paid_at: dayjs().format('YYYY-MM-DD'),
       statement_id: data.statement_id,
-      operator: '',
+      operator:
+        userStore.userInfo?.nickname || userStore.userInfo?.username || '',
       attachments: [],
       remark: '',
     });

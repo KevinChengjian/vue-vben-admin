@@ -202,9 +202,6 @@ const [Modal, ModalApi] = useVbenModal({
       <DescriptionsItem label="联系电话">
         {{ maskPhone(customer.phone) || '—' }}
       </DescriptionsItem>
-      <DescriptionsItem label="地址" :span="3">
-        {{ customer.address || '—' }}
-      </DescriptionsItem>
       <DescriptionsItem label="累计发货金额(元)">
         {{ summary.outbound_amount || 0 }}
       </DescriptionsItem>

@@ -2,7 +2,7 @@ import type { VbenFormSchema } from '@vben/common-ui';
 
 import { markRaw } from 'vue';
 
-import { customerOptions } from '../inbound/schema';
+import { customerOptions, userOptions } from '../inbound/schema';
 import { statementListApi } from '../statement/api';
 import VoucherUpload from './voucherUpload.vue';
 
@@ -61,11 +61,16 @@ export const PaymentFormStoreSchema: VbenFormSchema[] = [
     },
   },
   {
-    component: 'Input',
+    component: 'ApiSelect',
     fieldName: 'operator',
     label: '登记人',
     componentProps: {
-      placeholder: '请输入登记人',
+      allowClear: true,
+      class: 'w-full',
+      placeholder: '请选择登记人',
+      showSearch: true,
+      optionFilterProp: 'label',
+      api: userOptions,
     },
   },
   {

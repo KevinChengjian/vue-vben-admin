@@ -40,6 +40,15 @@ export interface StockSummaryItem {
   unit: string;
 }
 
+export interface StockBatchTotals {
+  inbound_qty: number;
+  loss_qty: number;
+  outbound_qty: number;
+  remain_qty: number;
+  transfer_in_qty: number;
+  transfer_out_qty: number;
+}
+
 export interface StockSummaryTotals {
   inbound_qty: number;
   loss_qty: number;
@@ -124,10 +133,11 @@ export enum AuthCode {
  * 批次库存列表
  */
 export async function stockOverviewApi(params: any = {}) {
-  return requestClient.post<{ list: StockBatchItem[]; total: number }>(
-    '/admin/stock/overview',
-    params,
-  );
+  return requestClient.post<{
+    list: StockBatchItem[];
+    total: number;
+    totals?: StockBatchTotals;
+  }>('/admin/stock/overview', params);
 }
 
 /**
