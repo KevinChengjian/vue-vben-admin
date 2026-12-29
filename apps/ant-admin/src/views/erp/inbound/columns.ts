@@ -1,0 +1,33 @@
+export const TableColumn: any = [
+  { title: '序号', align: 'center', type: 'seq', width: 60 },
+  {
+    title: '入库单号',
+    field: 'inbound_no',
+    align: 'center',
+    minWidth: 150,
+    slots: { default: 'inbound_no' },
+  },
+  { title: '入库日期', field: 'inbound_date', align: 'center', width: 110 },
+  { title: '供货单位', field: 'supplier_name', align: 'center', minWidth: 150 },
+  { title: '仓库', field: 'warehouse_name', align: 'center', width: 100 },
+  {
+    title: '合计数量',
+    field: 'total_qty',
+    align: 'right',
+    width: 100,
+    slots: { default: 'total_qty' },
+  },
+  { title: '制单人', field: 'maker', align: 'center', width: 90 },
+  { title: '审核人', field: 'reviewer', align: 'center', width: 90 },
+  { title: '保管员', field: 'keeper', align: 'center', width: 90 },
+  { title: '备注', field: 'remark', align: 'center', minWidth: 140 },
+  { title: '创建时间', field: 'created_at', align: 'center', width: 165 },
+  {
+    title: '操作',
+    field: 'action',
+    align: 'center',
+    width: 150,
+    fixed: 'right',
+    slots: { default: 'action' },
+  },
+];

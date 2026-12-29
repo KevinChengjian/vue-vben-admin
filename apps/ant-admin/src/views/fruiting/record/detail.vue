@@ -191,9 +191,9 @@ const handleSubmit = async (key: string) => {
         (aOutNum * storeForm.value.cost_a_rate).toFixed(2),
       );
 
-      // A菇采摘成本
+      // B菇采摘成本
       storeForm.value.cost_b_amount = Number.parseFloat(
-        (aOutNum * storeForm.value.cost_b_rate).toFixed(2),
+        (bOutNum * storeForm.value.cost_b_rate).toFixed(2),
       );
 
       // C菇采摘成本

@@ -2,10 +2,9 @@
 import type { ListItem } from './type';
 
 import { Page, useVbenModal } from '@vben/common-ui';
+import { downloadFileFromUrl } from '@vben/utils';
 
 import { Button, Space } from 'ant-design-vue';
-
-import { downloadFileFromUrl } from '@vben/utils';
 
 import { Dict } from '#/api';
 import { useDelete, useTable } from '#/hooks';
@@ -93,6 +92,7 @@ const { destory } = useDelete<ListItem>({
           type="primary"
           v-access:code="AuthCode.Create"
           @click="handleStore"
+          class="mr-[15px]"
         >
           新增记录
         </Button>

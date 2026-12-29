@@ -2,6 +2,12 @@ import type { UserItem } from './type';
 
 import { requestClient } from '#/api/request';
 
+export interface UserOption {
+  id: number;
+  nickname: string;
+  username: string;
+}
+
 /**
  * 操作权限标识
  */
@@ -19,6 +25,13 @@ export enum AuthCode {
  */
 export async function userListApi(params: any = {}) {
   return requestClient.post<UserItem[]>('/admin/user/list', params);
+}
+
+/**
+ * 全部用户（下拉选择）
+ */
+export async function userAllApi() {
+  return requestClient.post<UserOption[]>('/admin/user/all');
 }
 
 /**
