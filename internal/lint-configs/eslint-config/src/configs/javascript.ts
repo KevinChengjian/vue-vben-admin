@@ -102,7 +102,16 @@ export async function javascript(): Promise<Linter.Config[]> {
             disallowRedundantWrapping: true,
           },
         ],
-        'spaced-comment': 'error',
+        // 允许 TypeScript 三斜线指令（/// <reference ... />），避免 --fix 将其改写为 "// /"。
+        'spaced-comment': [
+          'error',
+          'always',
+          {
+            line: {
+              markers: ['/'],
+            },
+          },
+        ],
         'space-before-function-paren': 'off',
 
         'unused-imports/no-unused-imports': 'error',
