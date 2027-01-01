@@ -1,4 +1,4 @@
-// / <reference lib="dom" />
+/// <reference lib="dom" />
 
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
