@@ -1,8 +1,8 @@
 # 钩子分工（详细说明见 docs/src/guide/project/standard.md）：
 # - pre-commit：仅对暂存文件做 lint 与格式化（秒级）。
-# - pre-push：全仓 typecheck（除 tsconfig/commitlint-config/stylelint-config
-#   三个纯配置包外均已声明脚本；turbo 缓存命中时秒级；紧急逃生可用
-#   LEFTHOOK=0 git push）。
+# - pre-push：仅对本次推送涉及的包（相对上游分支有改动的包及其依赖方）运行
+#   typecheck（turbo 缓存命中时秒级）；全量检查由 CI 负责；紧急逃生可用
+#   LEFTHOOK=0 git push。
 # 配置说明：https://lefthook.dev/configuration/
 
 pre-commit:
@@ -31,7 +31,7 @@ pre-commit:
 pre-push:
   jobs:
     - name: typecheck
-      run: pnpm check:type
+      run: pnpm check:type:affected
 
 post-merge:
   commands:
